@@ -18,3 +18,11 @@ a { color: var(--accent); }
 .btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn--ghost { background: transparent; }
 .btn--danger { color: var(--danger); }
+.page-head { padding: 28px 0 18px; }
+.page-head h1 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -.02em; }
+.page-head p { margin: 0; color: var(--muted); }
+.muted { color: var(--muted); }
+.alert { padding: 12px 14px; border-radius: 10px; margin: 0 0 16px; }
+.alert--error { background: var(--danger-bg); color: var(--danger); }
+.alert--warn { background: var(--warn-bg); color: var(--warn); }
+.alert--ok { background: #e7f6ee; color: var(--ok); }

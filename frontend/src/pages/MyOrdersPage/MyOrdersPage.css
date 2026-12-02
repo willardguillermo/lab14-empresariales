@@ -1,0 +1,10 @@
+.orders { padding-bottom: 48px; }
+.order { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.order__head { display: flex; gap: 14px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.order__total { margin-left: auto; }
+.order__status { font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); }
+.order__status--paid, .order__status--shipped { background: #e7f6ee; color: var(--ok); }
+.order__status--cancelled { background: var(--danger-bg); color: var(--danger); }
+.order__items { list-style: none; margin: 0; padding: 8px 18px 14px; }
+.order__items li { display: grid; grid-template-columns: 1fr auto 110px; gap: 12px; padding: 6px 0; text-align: right; }
+.order__items li span:first-child { text-align: left; }

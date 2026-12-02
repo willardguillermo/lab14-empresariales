@@ -1,10 +1,15 @@
 import { useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { describeError } from '../../services/api';
 import './LoginPage.css';
 
 export default function LoginPage() {
-  const { login, isAuthenticated, user } = useAuth();
+  const { login, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  // Back to the screen that sent us here (a protected one), or to the catalog.
+  const goTo = location.state?.from ?? '/';
   // Controlled form: React state is the single source of truth of each input.
   const [form, setForm] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
@@ -25,6 +30,7 @@ export default function LoginPage() {
     setError('');
     try {
       await login(form.username.trim(), form.password);
+      navigate(goTo, { replace: true });
     } catch (err) {
       setError(describeError(err, 'No se pudo iniciar sesión.'));
       setForm((current) => ({ ...current, password: '' }));
@@ -33,9 +39,7 @@ export default function LoginPage() {
     }
   };
 
-  if (isAuthenticated) {
-    return <section className="login"><p className="login__ok">Sesión iniciada como {user.full_name}.</p></section>;
-  }
+  if (isAuthenticated && !sending) return <Navigate to={goTo} replace />;
 
   return (
     <section className="login">

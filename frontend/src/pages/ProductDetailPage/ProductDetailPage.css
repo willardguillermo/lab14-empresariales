@@ -1,0 +1,12 @@
+.detail { padding: 24px 0 48px; }
+.detail__back { text-decoration: none; font-weight: 600; }
+.detail__grid { display: grid; grid-template-columns: minmax(240px, 1fr) 1.2fr; gap: 32px; margin-top: 18px; }
+@media (max-width: 720px) { .detail__grid { grid-template-columns: 1fr; } }
+.detail__thumb { aspect-ratio: 4 / 3; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, #e8efff, #f4f7fb); border: 1px solid var(--border); }
+.detail__thumb span { font-size: 3rem; font-weight: 800; color: #9db4e0; letter-spacing: .08em; }
+.detail__info h1 { margin: 4px 0 8px; }
+.detail__sku { font-family: ui-monospace, monospace; color: var(--muted); font-size: .85rem; }
+.detail__price { font-size: 1.8rem; font-weight: 800; margin: 0 0 6px; }
+.detail__out { color: var(--danger); font-weight: 600; }
+.detail__buy { display: flex; gap: 10px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+.detail__buy input { width: 80px; font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
