@@ -30,6 +30,9 @@ export function cartReducer(lines, action) {
     }
     case 'remove':
       return lines.filter((line) => line.sku !== action.sku);
+    case 'syncStock':
+      // The server said how many units are really left: keep the line, show the conflict.
+      return lines.map((line) => (line.sku === action.sku ? { ...line, stock: action.available } : line));
     case 'clear':
       return initialCart;
     case 'replace':

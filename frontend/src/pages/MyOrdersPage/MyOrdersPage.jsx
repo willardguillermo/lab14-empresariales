@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { describeError } from '../../services/api';
 import { listMyOrders } from '../../services/orderService';
 import { formatMoney } from '../../utils/money';
@@ -7,6 +8,8 @@ import './MyOrdersPage.css';
 const dateFormat = new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short' });
 
 export default function MyOrdersPage() {
+  const { state } = useLocation();
+  const created = state?.created;
   const [orders, setOrders] = useState([]);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
@@ -25,6 +28,14 @@ export default function MyOrdersPage() {
         <h1>Mis pedidos</h1>
         <p>Solo aparecen los pedidos de la cuenta con la que ingresaste.</p>
       </div>
+      {created && (
+        <p className="alert alert--ok">
+          Pedido #{created.id} creado ({created.status_display}). Total confirmado por el servidor:{' '}
+          <strong>{formatMoney(created.total)}</strong>
+          {Number(created.total).toFixed(2) !== Number(state.estimatedTotal).toFixed(2) &&
+            ` (el carrito estimaba ${formatMoney(state.estimatedTotal)})`}
+        </p>
+      )}
       {status === 'loading' && <p className="muted">Cargando pedidos…</p>}
       {status === 'error' && <p className="alert alert--error">{error}</p>}
       {status === 'ready' && orders.length === 0 && <p className="muted">Todavía no tienes pedidos.</p>}

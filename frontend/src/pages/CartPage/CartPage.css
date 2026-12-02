@@ -17,3 +17,4 @@
 .cart__total { display: flex; justify-content: space-between; align-items: baseline; }
 .cart__total strong { font-size: 1.5rem; }
 .cart__note { font-size: .85rem; margin: 0; }
+.cart__conflict { display: block; color: var(--danger); font-size: .78rem; font-weight: 700; }

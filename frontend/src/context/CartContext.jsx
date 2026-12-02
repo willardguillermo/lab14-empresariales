@@ -39,14 +39,16 @@ export function CartProvider({ children }) {
   const setQuantity = useCallback((sku, quantity) => dispatch({ type: 'setQuantity', sku, quantity }), []);
   const removeItem = useCallback((sku) => dispatch({ type: 'remove', sku }), []);
   const clearCart = useCallback(() => dispatch({ type: 'clear' }), []);
+  const syncStock = useCallback((sku, available) => dispatch({ type: 'syncStock', sku, available }), []);
 
   const value = useMemo(() => {
     const count = lines.reduce((sum, line) => sum + line.quantity, 0);
     // Provisional: computed with the prices the catalog showed. The server has the last word.
     const estimatedTotal = lines.reduce((sum, line) => sum + Number(line.price) * line.quantity, 0);
     const quantityOf = (sku) => lines.find((line) => line.sku === sku)?.quantity ?? 0;
-    return { lines, count, estimatedTotal, quantityOf, addItem, setQuantity, removeItem, clearCart };
-  }, [lines, addItem, setQuantity, removeItem, clearCart]);
+    const hasStockProblems = lines.some((line) => line.quantity > line.stock);
+    return { lines, count, estimatedTotal, hasStockProblems, quantityOf, addItem, setQuantity, removeItem, clearCart, syncStock };
+  }, [lines, addItem, setQuantity, removeItem, clearCart, syncStock]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
