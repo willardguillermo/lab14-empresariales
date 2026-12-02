@@ -1,0 +1,45 @@
+### Caso 1: credenciales correctas (ana.torres) -> 200
+$ curl -i -X POST http://localhost:8000/api/auth/login/ -H 'Content-Type: application/json' -d '{"username":"ana.torres","password":"********"}'
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 184
+
+{"user":{"id":2,"username":"ana.torres","first_name":"Ana","last_name":"Torres","full_name":"Ana Torres","email":"ana@tienda.local"},"token":"a8201bd057b9f90a6887da7b7fbd073f16b7d200"}
+
+
+### Caso 2: contraseña incorrecta -> 401
+$ curl -i -X POST http://localhost:8000/api/auth/login/ -H 'Content-Type: application/json' -d '{"username":"ana.torres","password":"no-es-la-clave"}'
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 47
+
+{"detail":"Usuario o contraseña incorrectos."}
+
+
+### Caso 3: usuario que no existe -> 401 (mismo mensaje: no revela si el usuario existe)
+$ curl -i -X POST http://localhost:8000/api/auth/login/ -H 'Content-Type: application/json' -d '{"username":"pepe","password":"x"}'
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 47
+
+{"detail":"Usuario o contraseña incorrectos."}
+
+
+### Caso 4: falta la contraseña -> 400
+$ curl -i -X POST http://localhost:8000/api/auth/login/ -H 'Content-Type: application/json' -d '{"username":"ana.torres"}'
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+Content-Length: 41
+
+{"password":["Este campo es requerido."]}
+
+
+### Caso 5: segundo usuario (luis.ramos) -> 200
+$ curl -i -X POST http://localhost:8000/api/auth/login/ -H 'Content-Type: application/json' -d '{"username":"luis.ramos","password":"********"}'
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 185
+
+{"user":{"id":3,"username":"luis.ramos","first_name":"Luis","last_name":"Ramos","full_name":"Luis Ramos","email":"luis@tienda.local"},"token":"0c572af7b3b75f2a36c37949014247180f70b22c"}
+
+
