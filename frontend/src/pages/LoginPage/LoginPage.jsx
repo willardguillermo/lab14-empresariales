@@ -1,14 +1,14 @@
 import { useState } from 'react';
+import useAuth from '../../hooks/useAuth';
 import { describeError } from '../../services/api';
-import { login } from '../../services/authService';
 import './LoginPage.css';
 
 export default function LoginPage() {
+  const { login, isAuthenticated, user } = useAuth();
   // Controlled form: React state is the single source of truth of each input.
   const [form, setForm] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
-  const [welcome, setWelcome] = useState('');
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -24,14 +24,18 @@ export default function LoginPage() {
     setSending(true);
     setError('');
     try {
-      const { user } = await login(form.username.trim(), form.password);
-      setWelcome(`Hola, ${user.full_name}`);
+      await login(form.username.trim(), form.password);
     } catch (err) {
       setError(describeError(err, 'No se pudo iniciar sesión.'));
+      setForm((current) => ({ ...current, password: '' }));
     } finally {
       setSending(false);
     }
   };
+
+  if (isAuthenticated) {
+    return <section className="login"><p className="login__ok">Sesión iniciada como {user.full_name}.</p></section>;
+  }
 
   return (
     <section className="login">
@@ -50,7 +54,6 @@ export default function LoginPage() {
         </label>
 
         {error && <p className="login__error" role="alert">{error}</p>}
-        {welcome && <p className="login__ok">{welcome}</p>}
 
         <button className="btn btn--primary" type="submit" disabled={sending}>
           {sending ? 'Ingresando…' : 'Ingresar'}
