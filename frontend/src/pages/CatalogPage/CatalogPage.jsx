@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import AddToCartButton from '../../components/AddToCartButton/AddToCartButton';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import { describeError } from '../../services/api';
 import { listProducts } from '../../services/productService';
@@ -27,7 +28,9 @@ export default function CatalogPage() {
       {status === 'error' && <p className="alert alert--error">{error}</p>}
       {status === 'ready' && (
         <div className="catalog-grid">
-          {products.map((product) => <ProductCard key={product.sku} product={product} />)}
+          {products.map((product) => (
+            <ProductCard key={product.sku} product={product} action={<AddToCartButton product={product} />} />
+          ))}
         </div>
       )}
     </section>

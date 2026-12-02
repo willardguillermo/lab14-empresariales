@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import AddToCartButton from '../../components/AddToCartButton/AddToCartButton';
 import { describeError } from '../../services/api';
 import { getProduct } from '../../services/productService';
 import { formatMoney } from '../../utils/money';
@@ -9,6 +10,7 @@ export default function ProductDetailPage() {
   const { sku } = useParams();
   const [product, setProduct] = useState(null);
   const [error, setError] = useState('');
+  const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     let active = true;
@@ -35,6 +37,18 @@ export default function ProductDetailPage() {
           <p className={product.stock ? 'muted' : 'detail__out'}>
             {product.stock ? `${product.stock} unidades disponibles` : 'Agotado'}
           </p>
+          {product.stock > 0 && (
+            <div className="detail__buy">
+              <label>
+                Cantidad{' '}
+                <input
+                  type="number" min="1" max={product.stock} value={quantity}
+                  onChange={(e) => setQuantity(Math.max(1, Math.min(product.stock, Number(e.target.value) || 1)))}
+                />
+              </label>
+              <AddToCartButton product={product} quantity={quantity} />
+            </div>
+          )}
         </div>
       </div>
     </section>
