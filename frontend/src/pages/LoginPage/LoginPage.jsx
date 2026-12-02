@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { describeError } from '../../services/api';
+import { login } from '../../services/authService';
+import './LoginPage.css';
+
+export default function LoginPage() {
+  // Controlled form: React state is the single source of truth of each input.
+  const [form, setForm] = useState({ username: '', password: '' });
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [welcome, setWelcome] = useState('');
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!form.username.trim() || !form.password) {
+      setError('Escribe tu usuario y tu contraseña.');
+      return;
+    }
+    setSending(true);
+    setError('');
+    try {
+      const { user } = await login(form.username.trim(), form.password);
+      setWelcome(`Hola, ${user.full_name}`);
+    } catch (err) {
+      setError(describeError(err, 'No se pudo iniciar sesión.'));
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <section className="login">
+      <form className="login__card" onSubmit={handleSubmit} noValidate>
+        <h1 className="login__title">Ingresar</h1>
+        <p className="login__hint">Usa la cuenta que te dieron en clase.</p>
+
+        <label className="login__field">
+          <span>Usuario</span>
+          <input name="username" autoComplete="username" value={form.username} onChange={handleChange} autoFocus />
+        </label>
+
+        <label className="login__field">
+          <span>Contraseña</span>
+          <input name="password" type="password" autoComplete="current-password" value={form.password} onChange={handleChange} />
+        </label>
+
+        {error && <p className="login__error" role="alert">{error}</p>}
+        {welcome && <p className="login__ok">{welcome}</p>}
+
+        <button className="btn btn--primary" type="submit" disabled={sending}>
+          {sending ? 'Ingresando…' : 'Ingresar'}
+        </button>
+      </form>
+    </section>
+  );
+}
