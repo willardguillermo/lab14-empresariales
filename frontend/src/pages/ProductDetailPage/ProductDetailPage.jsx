@@ -35,7 +35,7 @@ export default function ProductDetailPage() {
           <h1>{product.name}</h1>
           <p className="detail__price">{formatMoney(product.price)}</p>
           <p className={product.stock ? 'muted' : 'detail__out'}>
-            {product.stock ? `${product.stock} unidades disponibles` : 'Agotado'}
+            {product.stock ? `${product.stock} ${product.stock === 1 ? 'unidad disponible' : 'unidades disponibles'}` : 'Agotado'}
           </p>
           {product.stock > 0 && (
             <div className="detail__buy">
